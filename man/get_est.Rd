@@ -36,13 +36,13 @@ get_est(
 
 \item{sm_out}{column of a hyperframe that summarizes the smoothed outcome data}
 
-\item{mediation}{whether to perform causal mediation analysis (don't use; still in development). By default, FALSE.}
+\item{mediation}{whether to perform causal mediation analysis. By default, FALSE.}
 
-\item{obs_med_log_sum_dens}{sum of log densities of mediators for the observed (don't use; still in development)}
+\item{obs_med_log_sum_dens}{sum of log densities of mediators for the observed}
 
-\item{cf1_med_log_sum_dens}{sum of log densities of mediators for counterfactual 1 (don't use; still in development)}
+\item{cf1_med_log_sum_dens}{sum of log densities of mediators for counterfactual 1}
 
-\item{cf2_med_log_sum_dens}{sum of log densities of mediators for counterfactual 2 (don't use; still in development)}
+\item{cf2_med_log_sum_dens}{sum of log densities of mediators for counterfactual 2}
 
 \item{lag}{integer that specifies lags to calculate causal estimates}
 

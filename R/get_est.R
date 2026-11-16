@@ -6,10 +6,10 @@
 #' @param obs observed density
 #' @param cf1 counterfactual density 1
 #' @param cf2 counterfactual density 2
-#' @param mediation whether to perform causal mediation analysis (don't use; still in development). By default, FALSE.
-#' @param obs_med_log_sum_dens sum of log densities of mediators for the observed (don't use; still in development)
-#' @param cf1_med_log_sum_dens sum of log densities of mediators for counterfactual 1 (don't use; still in development)
-#' @param cf2_med_log_sum_dens sum of log densities of mediators for counterfactual 2 (don't use; still in development)
+#' @param mediation whether to perform causal mediation analysis. By default, FALSE.
+#' @param obs_med_log_sum_dens sum of log densities of mediators for the observed
+#' @param cf1_med_log_sum_dens sum of log densities of mediators for counterfactual 1
+#' @param cf2_med_log_sum_dens sum of log densities of mediators for counterfactual 2
 #' @param treat column of a hyperframe that summarizes treatment data. In the form of `hyperframe$column`.
 #' @param sm_out column of a hyperframe that summarizes the smoothed outcome data
 #' @param lag integer that specifies lags to calculate causal estimates

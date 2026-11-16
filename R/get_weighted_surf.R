@@ -65,12 +65,7 @@ get_weighted_surf <- function(obs_dens, cf_dens,
   }
 
   # 1-2. Log density ratio (LDR)
-  if (mediation) {
-    # For causal mediation analysis
-    log_density_ratio <- counterfactual_sum_log + cf_med_log_sum_dens -
-      observed_sum_log - obs_med_log_sum_dens # Added conditionals
-  } else {
-    # For causal inference without mediation
+  # Treatment part (used with and without mediation)
 
     log_density_ratio <- obs_dens$estimated_counts -
       {
@@ -87,10 +82,10 @@ get_weighted_surf <- function(obs_dens, cf_dens,
       } +
       counterfactual_sum_log - observed_sum_log
 
-
-
-
-
+  # For causal mediation analysis, add the conditional mediator densities
+  if (mediation) {
+    log_density_ratio <- log_density_ratio +
+      cf_med_log_sum_dens - obs_med_log_sum_dens
   }
 
   # 1-3. Convert LDR to weights (weights for each time period)

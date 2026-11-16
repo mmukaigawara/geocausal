@@ -1,3 +1,7 @@
+# geocausal 0.4.3
+
+* Updated the causal mediation and optimal allocation analyses
+
 # geocausal 0.4.2
 
 * Added unit-level propensity-score estimation, stochastic policy evaluation,
