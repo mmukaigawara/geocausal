@@ -50,7 +50,10 @@ and a window object for the entire window
 a Poisson point process model with `spatstat.model::mppm()`, then for each time
 period thins the observed points and superposes simulated points so that, under
 a correctly specified model, the combined pattern is approximately homogeneous
-Poisson at the constant rate `cval`. Global envelope tests on the L- and
+Poisson at the constant rate `cval`. `cval` is the average per-period intensity
+(total number of points divided by the number of periods times the area), so that
+observed and simulated points contribute comparably to the combined pattern.
+Global envelope tests on the L- and
 K-functions (`spatstat.explore::envelope()`) are computed on the pooled,
 optionally subsampled (`n_sample`), pattern using `nsim` simulations out to
 `max_r`. The returned `supthin` data frame stacks the L- and K-function

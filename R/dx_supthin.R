@@ -23,7 +23,10 @@
 #' a Poisson point process model with `spatstat.model::mppm()`, then for each time
 #' period thins the observed points and superposes simulated points so that, under
 #' a correctly specified model, the combined pattern is approximately homogeneous
-#' Poisson at the constant rate `cval`. Global envelope tests on the L- and
+#' Poisson at the constant rate `cval`. `cval` is the average per-period intensity
+#' (total number of points divided by the number of periods times the area), so that
+#' observed and simulated points contribute comparably to the combined pattern.
+#' Global envelope tests on the L- and
 #' K-functions (`spatstat.explore::envelope()`) are computed on the pooled,
 #' optionally subsampled (`n_sample`), pattern using `nsim` simulations out to
 #' `max_r`. The returned `supthin` data frame stacks the L- and K-function
@@ -71,7 +74,9 @@ dx_supthin <- function(hfr, dep_var, indep_var, window,
   total_area_km <- spatstat.geom::area(w_km)
   total_points <- sum(sapply(hfr[[dep_var]], function(x) x$n))
 
-  cval_km <- total_points / total_area_km
+  # Per-period rate: lambda_im is a per-period intensity, so the superthinning
+  # constant must be on the same scale (average intensity of one period)
+  cval_km <- total_points / (nrow(hfr) * total_area_km)
 
   # Perform the superthinning loop -----
   superthinning_result <- lapply(1:nrow(lambda_im), function(x) {
@@ -120,9 +125,10 @@ dx_supthin <- function(hfr, dep_var, indep_var, window,
     cval_sub <- n_sample / spatstat.geom::area(w_km)
 
   } else {
-    # If not many points exist, perform the text without sampling
+    # If not many points exist, perform the test without sampling
+    # (the pooled pattern has rate = number of pooled points / area)
     Y_sub <- Y_all_km
-    cval_sub <- cval_km
+    cval_sub <- Y_all_km$n / spatstat.geom::area(w_km)
   }
 
   # Now run the envelope
